@@ -1,0 +1,11 @@
+# Build outputs
+build/
+out/
+simulations/
+/*.v
+
+# IDE / editor
+.metals/
+.bsp/
+.idea/
+.vscode/
