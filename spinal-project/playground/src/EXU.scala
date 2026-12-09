@@ -27,16 +27,14 @@ case class EXU() extends Component{
      alu_op.alu_ain := Mux(io.alu_a_src, io.Readdata1, S(0, 32 bits))
      alu_op.alu_bin := Mux(io.alu_b_src, io.Readdata2, io.imm)
     //*********execute***********//
-    //addi  //add  //lw
+    //addi  //add  //lw  //lui //sw //sb 
         io.alu_result := alu_op.alu_ain + alu_op.alu_bin
 
     //jalr
         io.jump_target := (alu_op.alu_ain + alu_op.alu_bin).asUInt & ~U(1, 32 bits)//这里这个1要这么写 无法1位和32位去计算 不会自动扩展
 
-    //lui
-        io.alu_result := alu_op.alu_bin
 
-    //lbu
+  
         
 
 }

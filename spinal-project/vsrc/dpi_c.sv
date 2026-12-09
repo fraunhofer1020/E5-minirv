@@ -20,7 +20,7 @@ module Memory(
 );
   import "DPI-C" function int pmem_read(input int raddr);
   import "DPI-C" function void pmem_write(input int waddr, input int wdata, input byte wmask);
-  always @(posedge clock) begin
+  always @(negedge clock) begin
     if (reset) begin
     end
     else if(valid) begin
@@ -30,7 +30,7 @@ module Memory(
     end
   end
 
-  always @(posedge clock) begin
+  always @(negedge clock) begin //上升沿从mem当中读数 下降沿写回到gpr当中 避免共用上升沿冲突
     if (reset) begin 
       rdata <= 32'h0;
     end

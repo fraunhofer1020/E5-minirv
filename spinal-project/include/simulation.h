@@ -6,6 +6,8 @@
 #include STR(TOP_NAME.h)    // 自动生成
 
 
+extern uint8_t Data_memory[];
+
 void single_cycle();
 void n_cycle(int n);
 void reset(int n);

@@ -8,7 +8,7 @@ case class GPR() extends Component{
         val rs1 = in (UInt(5 bits))//rs1 rs2 都是读取地址的index
         val rs2 = in (UInt(5 bits))
         val RegWrite = in Bool()
-        val Readdata1 = out(SInt(32 bits))//readdata1  2 才是真正读取的数据 
+        val Readdata1 = out(SInt(32 bits))//readdata1 2 才是真正读取的数据 
         val Readdata2 = out(SInt(32 bits)) 
          
     //写数据

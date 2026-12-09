@@ -48,6 +48,8 @@ lsu.io.rdata := memory.io.rdata.asSInt
 lsu.io.MemWr := idu.ctrl.MemWr
 lsu.io.waddr := exu.io.alu_result.asUInt
 lsu.io.wdata := gpr.io.Readdata2
+//访存控制信号
+lsu.io.MemOp := idu.ctrl.MemOp
 
 
 //********WBU连线********//
@@ -59,7 +61,7 @@ wbu.io.PC_plus4 := ifu.io.PC_plus4
 wbu.io.alu_result := exu.io.alu_result
 //////寄存器写入相关//////
 //从LSU获取GPR写入数据
-wbu.io.WriteData := memory.io.rdata
+wbu.io.load_data := lsu.io.load_data
 wbu.io.MemtoReg := idu.ctrl.MemtoReg
 
 
@@ -85,9 +87,16 @@ memory.io.valid := idu.ctrl.valid
 //读信号
 memory.io.raddr := exu.io.alu_result.asUInt
 
+//******时钟信号驱动******//
+//ClockDomain.current是取出现在使用的时钟域 否则sv里面的时钟没有归属 
+//sv里面的时钟要和其余的Reg类型的变量一起来处理
+memory.io.clock := ClockDomain.current.readClockWire//取出当前时钟域的时钟信号
+memory.io.reset := ClockDomain.current.isResetActive//取出当前时钟域的复位信号
+
+memory.io.wmask :=lsu.io.wmask  //lsu当中决定写入memory的第几位
 //写信号
 memory.io.MemWr := idu.ctrl.MemWr
 memory.io.waddr := exu.io.alu_result.asUInt
-memory.io.wdata := gpr.io.Readdata2
+memory.io.wdata := gpr.io.Readdata2.asUInt
 
 }

@@ -84,18 +84,21 @@ case class IDU() extends Component{
         ctrl.alu_a_src := True
         ctrl.alu_b_src := False
         ctrl.RegWrite := True
-    }.elsewhen(io.opcode === U(0x67, 7 bits) && io.funct3 === U(0, 3 bits)){//jalr
+    }.elsewhen(io.opcode === U(0x67, 7 bits) && 
+    io.funct3 === U(0, 3 bits)){//jalr
         ctrl.alu_a_src := True
         ctrl.alu_b_src := False
         ctrl.RegWrite := True
         ctrl.jump_flag := True
-    }.elsewhen(
+    }.elsewhen( //ebreak
     io.opcode === U(0x73, 7 bits) &&
     io.funct3 === U(0, 3 bits) &&
     io.funct12 === U(1, 12 bits)
     ) {
     ctrl.ebreak_flag := True
-    }.elsewhen(io.opcode === U(0x33, 7 bits) && io.funct3 === U(0, 3 bits) && io.funct7 === U(0, 12 bits)//add
+    }.elsewhen(io.opcode === U(0x33, 7 bits) && 
+    io.funct3 === U(0, 3 bits) && 
+    io.funct7 === U(0, 7 bits)//add
     ) {
     ctrl.alu_a_src := True
     ctrl.alu_b_src := True
@@ -105,7 +108,7 @@ case class IDU() extends Component{
     ctrl.alu_a_src := False
     ctrl.alu_b_src := False
     ctrl.RegWrite := True
-    }.elsewhen(
+    }.elsewhen(//lw lbu
     io.opcode === U(0x03, 7 bits) &&
     (io.funct3 === U(2, 3 bits) || io.funct3 === U(4, 3 bits))
     ) {
@@ -113,8 +116,17 @@ case class IDU() extends Component{
     ctrl.alu_b_src := False       // B 选 imm
     ctrl.valid := True            // 访问数据内存，MemWr 保持 False
     ctrl.RegWrite := True         // 写回 rd
-    ctrl.MemtoReg := True      // 写回值来自 LSU
-    ctrl.MemOp := io.funct3      // lw = 010，lbu = 100
+    ctrl.MemtoReg := True         // 写回值来自 LSU
+    ctrl.MemOp := io.funct3       // lw = 010，lbu = 100
+    }.elsewhen(//sw sb
+    io.opcode === U(0x23, 7 bits) &&
+    (io.funct3 === U(2, 3 bits) || io.funct3 === U(0, 3 bits))
+    ) {
+    ctrl.alu_a_src := True        // A 选 R[rs1]
+    ctrl.alu_b_src := False       // B 选 imm
+    ctrl.valid := True            // 访问数据内存，MemWr 保持 True
+    ctrl.MemWr := True            // 写回数据内存
+    ctrl.MemOp := io.funct3       // lw = 010，lbu = 100
     }
         
 }

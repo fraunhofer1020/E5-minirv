@@ -17,8 +17,9 @@ case class WBU() extends Component{
         val NextPC = out(UInt(32 bits))
         
         //*******寄存器（GPR）写入处理*******//、
-        val WriteData = out (SInt(32 bits))
+        val WriteData = out (SInt(32 bits))//最终要写入到GPR的数据
         val MemtoReg = in Bool() // 0:alu_result 1:mem out
+        val load_data = in (SInt(32 bits)) // LSU 从MEM当中取出来的数据
     }
 
 

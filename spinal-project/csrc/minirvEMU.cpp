@@ -85,35 +85,23 @@ struct isa_RV32I{
  };
 //********ROM 里面写代码 *********//
 const uint32_t Inst_memory[MEM_SIZE]={
-    0x01400513,  // 0x00 addi a0,zero,20
-    0x010000e7,  // 0x04 jalr ra,16(zero)
-    0x00c000e7,  // 0x08 jalr ra,12(zero)
-    0x00100073,  // 0x0C ebreak
-    0x00a50513,  // 0x10 addi a0,a0,10
-    0x00008067   // 0x14 jalr zero,0(ra)
-    };
-/*00000000 <_start>:
-   0:	01400513          	addi	a0,zero,20
-   4:	010000e7          	jalr	ra,16(zero) # 10 <fun>
-   8:	00c000e7          	jalr	ra,12(zero) # c <halt>
-
-0000000c <halt>:
-   c: 00100073 ebreak
-
-00000010 <fun>:
-  10:	00a50513          	addi	a0,a0,10
-  14:	00008067          	jalr	zero,0(ra)
-*/
-const uint32_t Data_memory[MEM_SIZE]={
-    0x00000000,  // 0x00
-    0x00000000,  // 0x04
-    0x00000000,  // 0x08
-    0x00000000,  // 0x0C
-    0x00000000,  // 0x10
-    0x00000000,  // 0x14
-    0x00000000,  // 0x18
-    0x00000000   // 0x1C
+    0x10000513,  // 0x00  addi x10, x0, 0x100
+    0x123452b7,  // 0x04  lui  x5, 0x12345
+    0x67828293,  // 0x08  addi x5, x5, 0x678
+    0x00552023,  // 0x0C  sw   x5, 0(x10)
+    0x00052083,  // 0x10  lw   x1, 0(x10)
+    0x09000293,  // 0x14  addi x5, x0, 0x90
+    0x00550023,  // 0x18  sb   x5, 0(x10)
+    0x0ab00293,  // 0x1C  addi x5, x0, 0xAB
+    0x005500a3,  // 0x20  sb   x5, 1(x10)
+    0x0cd00293,  // 0x24  addi x5, x0, 0xCD
+    0x00550123,  // 0x28  sb   x5, 2(x10)
+    0x0ef00293,  // 0x2C  addi x5, x0, 0xEF
+    0x005501a3,  // 0x30  sb   x5, 3(x10)
+    0x00052103,  // 0x34  lw   x2, 0(x10)
+    0x00100073,  // 0x38  ebreak
 };
+uint8_t Data_memory[MEM_SIZE] = {0};
 uint32_t next_PC=0;
 uint32_t PC=0;
 uint32_t R[32];
@@ -139,7 +127,7 @@ uint32_t fetch_inst(void) {
     return inst;
 }
 
-uint32_t pInstmem_read(uint32_t PC){
+uint32_t pInstmem_read(uint32_t PC){//读ROM里的汇编代码
     return Inst_memory[PC/4];//返回当前PC值对应的rom 一定要/4 因为每次都是PC+4
 };
 

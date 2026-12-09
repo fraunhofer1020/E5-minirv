@@ -94,3 +94,10 @@ clean-all: clean
 	-rm -rf ./out
 
 .PHONY: $(SPINAL_VFILE) test verilog sim wave help reformat checkformat clean clean-all
+
+.PHONY: test-npc
+test-npc: verilog
+	$(VERILATOR) --binary --timing -Wno-fatal --top-module npc_load_tb \
+		--Mdir $(abspath $(BUILD_DIR)/npc_load_test) $(SPINAL_VFILE) vsrc/dpi_c.sv \
+		tests/npc_load_tb.sv $(abspath tests/npc_test_memory.c)
+	$(BUILD_DIR)/npc_load_test/Vnpc_load_tb
